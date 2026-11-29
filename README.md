@@ -34,7 +34,7 @@
 | HTTP API | Go, net/http, Chi, OpenAPI, oapi-codegen |
 | Данные | PostgreSQL, pgx / pgxpool, Squirrel, goose |
 | Кэш и сессии | Redis, go-redis |
-| Интеграции | OAuth 2.0, Google Calendar API, WebSocket |
+| Интеграции | OAuth 2.0 |
 | Тесты и запуск | testing, httptest, Docker, Docker Compose, Make |
 
 Также работал с Java и Python. Дома — NixOS + Hyprland: [конфигурация](https://github.com/redukeee-hse/nixos-config) с Home Manager и скриптами установки и обновления.
