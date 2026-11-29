@@ -8,22 +8,6 @@
 
 ## Проекты
 
-### [GorkyCode](https://github.com/ArtemST2006/GorkyCode/tree/main/backend) — backend голосового ассистента
-
-`Go` `Chi` `OpenAPI` `PostgreSQL` `pgvector` `Redis` `OAuth 2.0` `WebSocket`
-
-Командный проект: ассистент для задач, напоминаний и встреч. Go-backend принимает запросы клиентов, хранит данные в PostgreSQL и Redis и обращается к отдельному AI-сервису.
-
-- HTTP API на Chi, код сгенерирован по OpenAPI-контракту.
-- PostgreSQL (pgx, Squirrel) для записей, Redis для сессий и контекста диалога.
-- Синхронизация с Google Calendar через OAuth 2.0.
-- WebSocket-уведомления, напоминания, поиск записей с pgvector.
-- Модульные и интеграционные тесты.
-
-**Мой вклад:** интеграция с календарём, получение списка записей, типы записей — [мои коммиты](https://github.com/ArtemST2006/GorkyCode/commits/main/?author=redukeee-hse).
-
-[Архитектура и запуск](https://github.com/ArtemST2006/GorkyCode#readme) · [Документация backend](https://github.com/ArtemST2006/GorkyCode/blob/main/backend/README.md)
-
 ### [Trip Service](https://github.com/redukeee-hse/trip-service) — HTTP API сервиса поездок
 
 `Go` `Chi` `oapi-codegen` `PostgreSQL` `pgxpool` `goose` `Docker`
