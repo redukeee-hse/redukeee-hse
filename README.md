@@ -1,44 +1,36 @@
-# Денис Артемьев — Go Backend Developer
+# Денис Артемьев · Go Backend Developer
 
-Пишу backend на Go: HTTP API по OpenAPI-контракту, PostgreSQL и Redis, интеграции с внешними сервисами. Уделяю внимание транзакциям, конкурентному доступу к данным и обработке ошибок.
+Пишу backend на Go: проектирую HTTP API по OpenAPI, работаю с PostgreSQL и Redis. В проектах уделяю внимание транзакциям, параллельной обработке запросов и наблюдаемости.
 
-**Ищу стажировку или позицию junior Go backend developer.**
+**Ищу стажировку или junior-позицию в Go backend.**
 
-[![Telegram](https://img.shields.io/badge/Telegram-@redukeee-26A5E4?style=flat&logo=telegram&logoColor=white)](https://t.me/redukeee)
+[Telegram @redukeee](https://t.me/redukeee) · [Проекты](#проекты) · [Стек](#стек)
+
+[![Trip Service: OpenAPI, HTTP-сервис на Go и Chi, PostgreSQL и OpenTelemetry](assets/go-backend.svg)](https://github.com/redukeee-hse/trip-service)
 
 ## Проекты
 
-### [Trip Service](https://github.com/redukeee-hse/trip-service) — HTTP API сервиса поездок
+### Trip Service · API сервиса поездок
 
-`Go` `Chi` `oapi-codegen` `PostgreSQL` `pgxpool` `goose` `Docker`
+Учебный микросервис создаёт и завершает поездки, сохраняет координаты и запрашивает позицию у водителей, от которых давно не было обновлений.
 
-Учебный сервис: создание, получение и завершение поездок. Основной упор — на корректность при параллельных запросах.
+- **Данные.** Сервис записывает поездку и историю статусов в одной транзакции. Повторный запрос с тем же `Idempotency-Key` возвращает уже созданную поездку.
+- **Конкурентность.** Частичный уникальный индекс PostgreSQL не даёт создать две активные поездки для одного водителя. Фоновый опрос использует очередь с дедупликацией и фиксированный пул воркеров.
+- **Эксплуатация.** Логи, метрики и трейсы через `slog` и OpenTelemetry. Интеграционные тесты поднимают PostgreSQL через Testcontainers.
 
-- Изменение поездки и запись истории статусов в одной транзакции.
-- Идемпотентное создание по заголовку `Idempotency-Key`.
-- Блокировка строки при завершении поездки; уникальный индекс не даёт водителю иметь две активные поездки.
-- Таймауты, graceful shutdown, health/readiness endpoints, многостадийная Docker-сборка.
+[Код и запуск](https://github.com/redukeee-hse/trip-service) · [Архитектура](https://github.com/redukeee-hse/trip-service#архитектура) · [Технические решения](https://github.com/redukeee-hse/trip-service#решения)
 
-[Код и запуск](https://github.com/redukeee-hse/trip-service) · [Решения по транзакциям и конкурентности](https://github.com/redukeee-hse/trip-service/blob/main/README.md#решения)
+### NixOS + Hyprland · рабочее окружение
+
+Конфигурация рабочего стола с Home Manager, скриптами установки и обновления и отдельными настройками для конкретной машины.
+
+[Конфигурация и скриншоты](https://github.com/redukeee-hse/nixos-config)
 
 ## Стек
 
-![Go](https://img.shields.io/badge/Go-00ADD8?style=flat&logo=go&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat&logo=redis&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat&logo=linux&logoColor=black)
-
-| Направление | Инструменты |
-|---|---|
-| HTTP API | Go, net/http, Chi, OpenAPI, oapi-codegen |
-| Данные | PostgreSQL, pgx / pgxpool, Squirrel, goose |
-| Кэш и сессии | Redis, go-redis |
-| Интеграции | OAuth 2.0 |
-| Тесты и запуск | testing, httptest, Docker, Docker Compose, Make |
-
-Также работал с Java и Python. Дома — NixOS + Hyprland: [конфигурация](https://github.com/redukeee-hse/nixos-config) с Home Manager и скриптами установки и обновления.
-
-## Контакты
-
-Telegram: [@redukeee](https://t.me/redukeee) · [Все репозитории](https://github.com/redukeee-hse?tab=repositories)
+| Область | Инструменты |
+| :--- | :--- |
+| HTTP API | **Go**, `net/http`, Chi, OpenAPI, oapi-codegen |
+| Хранение данных | PostgreSQL, pgx / pgxpool, Squirrel, goose, Redis |
+| Наблюдаемость | `log/slog`, OpenTelemetry, метрики и трассировка |
+| Тесты и запуск | `testing`, `httptest`, gomock, Testcontainers, Docker, Make |
