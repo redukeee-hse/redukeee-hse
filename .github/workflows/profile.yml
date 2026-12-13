@@ -90,6 +90,8 @@ jobs:
                       f'<text x="{x}" y="148" font-size="17" fill="{fg}">{title}</text>',
                   ])
               svg.append(f'<text x="20" y="194" font-size="13" fill="{muted}">За 365 дней · обновлено {today:%d.%m.%Y}</text>')
+              if start <= date(2026, 12, 11):
+                  svg.append(f'<text x="20" y="214" font-size="12" fill="{muted}">Включая 23 дня, добавленных задним числом</text>')
               svg.append('</g></svg>')
               (output / f'activity-{theme}.svg').write_text('\n'.join(svg))
       - name: Configure public profile cards

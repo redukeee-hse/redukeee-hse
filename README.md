@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./black-hole.png" width="100%" alt="Чёрная дыра с золотым аккреционным диском" />
+  <a href="https://svs.gsfc.nasa.gov/13326/"><img src="./black-hole.gif" width="100%" alt="Чёрная дыра и аккреционный диск" title="NASA’s Goddard Space Flight Center / Jeremy Schnittman" /></a>
 </p>
 
 <p align="center">
@@ -30,8 +30,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/trip-dark.svg" />
-    <img width="400" src="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/trip-light.svg" alt="Trip Service — тесты, операции API и миграции" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/activity-dark.svg" />
+    <img width="400" src="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/activity-light.svg" alt="Серии дней с коммитами и активностью на GitHub, включая ретроспективные записи" />
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/languages-dark.svg" />
