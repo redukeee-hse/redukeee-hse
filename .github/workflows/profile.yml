@@ -18,22 +18,62 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Configure public profile cards
-        run: |
-          cat > cool-readme.yml <<'YAML'
-          user: redukeee-hse
-          show: [summary, languages, contributions, weekly]
-          count:
-            private: false
-            orgs: false
-          look:
-            style: classic
-            color: amber
-          YAML
-      - uses: pedrocatalao/github-cool-readme@07d475f7e02b7307af88f25becde3a38eb94315b
+      - uses: actions/checkout@v4
         with:
-          token: ${{ github.token }}
-          output: stats
+          repository: redukeee-hse/trip-service
+          ref: main
+          path: trip
+          persist-credentials: false
+      - name: Count tests, API operations and migrations in Trip Service
+        shell: python
+        run: |
+          import re
+          from pathlib import Path
+
+          root = Path('trip')
+          test = re.compile(r'^func\s+Test(?![a-z])\w*\s*\(\s*\w+\s+\*testing\.T\s*\)', re.M)
+          total = integration = 0
+          for file in root.rglob('*_test.go'):
+              if 'vendor' in file.parts:
+                  continue
+              count = len(test.findall(file.read_text()))
+              total += count
+              if file.name.endswith('_integration_test.go'):
+                  integration += count
+
+          contract = (root / 'contracts/openapi/trip-service.openapi.yaml').read_text()
+          operations = re.findall(r'^    (get|put|post|delete|patch|head|options|trace):', contract, re.M)
+          migrations = list((root / 'migrations').glob('*.sql'))
+          if not total or not operations or not migrations:
+              raise ValueError('Check the Trip Service paths and file formats')
+
+          metrics = [
+              (total, 'Тесты на Go', 'всего'),
+              (integration, 'Интеграционные', 'входят в общее число'),
+              (len(operations), 'Операции API', 'OpenAPI'),
+              (len(migrations), 'Миграции', 'PostgreSQL'),
+          ]
+          output = Path('stats')
+          output.mkdir()
+          for theme, bg, fg, accent, muted in [
+              ('dark', '#151a21', '#f0f3f6', '#efbe75', '#9da9b5'),
+              ('light', '#f6f7f9', '#1f2937', '#92540b', '#586574'),
+          ]:
+              svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 164" width="800" height="164">',
+                     f'<rect width="800" height="164" rx="16" fill="{bg}"/>',
+                     '<g font-family="Arial, sans-serif" text-anchor="middle">',
+                     f'<text x="400" y="29" fill="{muted}" font-size="13" letter-spacing="2">TRIP SERVICE  /  MAIN</text>']
+              for index, (number, title, detail) in enumerate(metrics):
+                  x = 100 + 200 * index
+                  if index:
+                      svg.append(f'<path d="M{x-100} 52v86" stroke="{muted}" opacity="0.28"/>')
+                  svg.extend([
+                      f'<text x="{x}" y="89" font-size="40" font-weight="bold" fill="{accent}">{number}</text>',
+                      f'<text x="{x}" y="116" font-size="16" fill="{fg}">{title}</text>',
+                      f'<text x="{x}" y="138" font-size="13" fill="{muted}">{detail}</text>',
+                  ])
+              svg.append('</g></svg>')
+              (output / f'trip-{theme}.svg').write_text('\n'.join(svg))
       - uses: actions/upload-artifact@v4
         with:
           name: profile-cards
@@ -61,12 +101,10 @@ jobs:
           else
             git switch --orphan cards
           fi
-          for card in summary languages contributions weekly; do
-            for theme in light dark; do
-              file="$card-$theme.svg"
-              cp "$RUNNER_TEMP/cards/$file" .
-              git add -- "$file"
-            done
+          for theme in light dark; do
+            file="trip-$theme.svg"
+            cp "$RUNNER_TEMP/cards/$file" .
+            git add -- "$file"
           done
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
