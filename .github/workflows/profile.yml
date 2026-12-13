@@ -1,0 +1,75 @@
+name: Profile cards
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/profile.yml']
+  schedule:
+    - cron: '27 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: profile-cards
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Configure public profile cards
+        run: |
+          cat > cool-readme.yml <<'YAML'
+          user: redukeee-hse
+          show: [summary, languages, contributions, weekly]
+          count:
+            private: false
+            orgs: false
+          look:
+            style: classic
+            color: amber
+          YAML
+      - uses: pedrocatalao/github-cool-readme@07d475f7e02b7307af88f25becde3a38eb94315b
+        with:
+          token: ${{ github.token }}
+          output: stats
+      - uses: actions/upload-artifact@v4
+        with:
+          name: profile-cards
+          path: stats/*.svg
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: profile-cards
+          path: ${{ runner.temp }}/cards
+      - name: Publish SVGs to the cards branch
+        run: |
+          if git ls-remote --exit-code origin refs/heads/cards; then
+            git fetch --depth=1 origin refs/heads/cards:refs/remotes/origin/cards
+            git switch -c cards origin/cards
+          else
+            git switch --orphan cards
+          fi
+          for card in summary languages contributions weekly; do
+            for theme in light dark; do
+              file="$card-$theme.svg"
+              cp "$RUNNER_TEMP/cards/$file" .
+              git add -- "$file"
+            done
+          done
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh profile cards'
+          git push origin HEAD:refs/heads/cards
