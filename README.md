@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://svs.gsfc.nasa.gov/13326/"><img src="./black-hole.gif" width="100%" alt="Чёрная дыра и аккреционный диск" title="NASA’s Goddard Space Flight Center / Jeremy Schnittman · цветовая адаптация" /></a>
+  <a href="https://svs.gsfc.nasa.gov/13326/"><img src="./black-hole.gif" width="100%" alt="Black hole and accretion disk" title="NASA’s Goddard Space Flight Center / Jeremy Schnittman · color adaptation" /></a>
 </p>
 
 <p align="center">
@@ -30,29 +30,29 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/activity-dark.svg?theme=nebula" />
-    <img width="400" src="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/activity-light.svg?theme=nebula" alt="Серии дней с коммитами и активностью на GitHub, включая ретроспективные записи" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/activity-dark.svg?theme=nebula-en" />
+    <img width="400" src="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/activity-light.svg?theme=nebula-en" alt="Consecutive days with public commits, including backdated entries" />
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/languages-dark.svg?theme=nebula" />
-    <img width="400" src="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/languages-light.svg?theme=nebula" alt="Языки проектов без QML и веб-стека" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/languages-dark.svg?theme=nebula-en" />
+    <img width="400" src="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/languages-light.svg?theme=nebula-en" alt="Selected project languages" />
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/contributions-dark.svg?theme=nebula" />
-    <img width="400" src="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/contributions-light.svg?theme=nebula" alt="Вклад в другие проекты" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/contributions-dark.svg?theme=nebula-en" />
+    <img width="400" src="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/contributions-light.svg?theme=nebula-en" alt="Open source contributions" />
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/weekly-dark.svg?theme=nebula" />
-    <img width="400" src="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/weekly-light.svg?theme=nebula" alt="Активность по дням недели" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/weekly-dark.svg?theme=nebula-en" />
+    <img width="400" src="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/weekly-light.svg?theme=nebula-en" alt="GitHub activity by weekday" />
   </picture>
 </p>
 
 <div align="center">
-  <h2>Над чем я работаю</h2>
-  <p><strong>Денис Артемьев · Go Backend Developer</strong><br />Ищу стажировку или позицию junior-разработчика</p>
+  <h2>What I’m working on</h2>
+  <p><strong>Denis Artemev · Go Backend Developer</strong><br />Looking for an internship or a junior Go backend role.</p>
   <a href="https://t.me/redukeee"><img src="https://img.shields.io/badge/Telegram-@redukeee-EFB9F0?style=flat-square&logo=telegram&logoColor=EFB9F0&labelColor=21143C" height="30" alt="Telegram @redukeee" /></a>
 </div>
 
@@ -60,20 +60,20 @@
   <tr>
     <td colspan="2" valign="top">
       <h3><a href="https://github.com/redukeee-hse/trip-service">Trip Service</a></h3>
-      <p>API для управления поездками. Повторный запрос с тем же ключом возвращает уже созданную поездку. Сервис хранит историю координат и запрашивает обновление у водителя, если данные давно не поступали.</p>
+      <p>A Go API for managing trips. Retrying a request with the same idempotency key returns the existing trip. The service tracks driver locations and requests an update when a driver stops sending coordinates.</p>
       <p><code>Go</code> <code>OpenAPI</code> <code>PostgreSQL</code> <code>OpenTelemetry</code> <code>Testcontainers</code></p>
-      <a href="https://github.com/redukeee-hse/trip-service#решения">Транзакции и блокировки</a> · <a href="https://github.com/redukeee-hse/trip-service/pull/4">gRPC и Kafka в PR № 4</a>
+      <a href="https://github.com/redukeee-hse/trip-service#%D1%80%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D1%8F">Transactions and locking</a> · <a href="https://github.com/redukeee-hse/trip-service/pull/4">gRPC and Kafka in PR #4</a>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <h3><a href="https://github.com/redukeee-hse/gorkycode2025">GorkyCode</a></h3>
-      <p>Гид по Нижнему Новгороду. Локальная модель подбирает места для прогулки с учётом интересов, точки старта и свободного времени.</p>
+      <p>A walking guide to Nizhny Novgorod. A local language model suggests places to visit based on your interests, starting point and available time.</p>
       <code>Python</code> <code>Qwen</code>
     </td>
     <td width="50%" valign="top">
       <h3><a href="https://github.com/redukeee-hse/nixos-config">NixOS + Hyprland</a></h3>
-      <p>Моя домашняя система. Собрал в одном репозитории настройки рабочего стола, скрипты установки и тему, которая подстраивается под обои.</p>
+      <p>My NixOS desktop setup, including installation scripts, Hyprland settings and a theme that picks its colors from the wallpaper.</p>
       <code>Nix</code> <code>Home Manager</code>
     </td>
   </tr>

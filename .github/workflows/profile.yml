@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Calculate commit and contribution streaks
+      - name: Calculate the public commit streak
         env:
           GH_TOKEN: ${{ github.token }}
         shell: python
@@ -33,20 +33,6 @@ jobs:
 
           today = datetime.now(timezone.utc).date()
           start = today - timedelta(days=364)
-          query = """
-          query {
-            user(login: "redukeee-hse") {
-              contributionsCollection {
-                contributionCalendar { weeks { contributionDays { date contributionCount } } }
-              }
-            }
-          }
-          """
-          user = api('graphql', '-f', 'query=' + query)['data']['user']
-          weeks = user['contributionsCollection']['contributionCalendar']['weeks']
-          active = {date.fromisoformat(day['date']) for week in weeks
-                    for day in week['contributionDays'] if day['contributionCount']}
-
           commits = set()
           search = f'author:redukeee-hse is:public author-date:{start}..{today}'
           for page in range(1, 11):
@@ -69,30 +55,29 @@ jobs:
                   cursor -= timedelta(days=1)
               return (end - cursor).days
 
-          metrics = [
-              (streak(commits), 'С коммитами'),
-              (streak(active), 'С активностью'),
-          ]
+          count = streak(commits)
+          unit = 'day' if count == 1 else 'days'
           output = Path('stats')
           output.mkdir()
-          for theme, fg, accent, muted in [
-              ('dark', '#faf7ff', '#f1b9f1', '#ddd5f7'),
-              ('light', '#1c1236', '#772474', '#4f3669'),
+          for theme, text, pink, violet in [
+              ('dark', '#faf7ff', '#f1b9f1', '#9974f0'),
+              ('light', '#1c1236', '#a03483', '#5f40bc'),
           ]:
-              svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="450" height="220" viewBox="0 0 450 220">',
-                     '<g font-family="Arial, sans-serif">',
-                     f'<path d="M215 62v80" stroke="{muted}" opacity=".28"/>']
-              for index, (number, title) in enumerate(metrics):
-                  x = 20 + 225 * index
-                  svg.extend([
-                      f'<text x="{x}" y="107" font-size="52" font-weight="bold" fill="{accent}">{number}</text>',
-                      f'<text x="{x}" y="137" font-size="19" fill="{fg}">{title}</text>',
-                  ])
-              svg.append(f'<text x="20" y="180" font-size="16" fill="{muted}">За 365 дней · обновлено {today:%d.%m.%Y}</text>')
-              if start <= date(2026, 12, 11):
-                  svg.append(f'<text x="20" y="203" font-size="15" fill="{muted}">Включая 23 дня, внесённых задним числом</text>')
-              svg.append('</g></svg>')
-              (output / f'activity-{theme}.svg').write_text('\n'.join(svg))
+              svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="450" height="219" viewBox="0 0 400 195">
+                <defs>
+                  <linearGradient id="orbit" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop stop-color="{pink}"/>
+                    <stop offset="1" stop-color="{violet}"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="200" cy="111" r="67" fill="none" stroke="url(#orbit)" stroke-width="6"/>
+                <circle cx="247.38" cy="63.62" r="5" fill="{pink}"/>
+                <g text-anchor="middle" font-family="Arial, sans-serif">
+                  <text x="200" y="118" font-size="49" font-weight="bold" fill="{text}">{count}</text>
+                  <text x="200" y="143" font-size="17" fill="{pink}">{unit}</text>
+                </g>
+              </svg>"""
+              (output / f'activity-{theme}.svg').write_text(svg)
       - name: Configure public profile cards
         run: |
           cat > cool-readme.yml <<'YAML'
@@ -105,6 +90,8 @@ jobs:
             style: classic
             color: amber
           cards:
+            contributions:
+              hide: [AppsGanin/achievement-github-farm]
             languages:
               hide: [QML, HTML, CSS, JavaScript, TypeScript, Vue, SCSS]
           YAML
@@ -133,10 +120,10 @@ jobs:
           }
           # Each symbol uses a 24 x 24 coordinate system.
           headers = {
-              'activity': ('Дней подряд', '<circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="12" ry="3" transform="rotate(-28 12 12)"/>'),
-              'languages': ('Языки проектов', '<path d="M10 2Q11 11 19 12Q11 13 10 22Q9 13 1 12Q9 11 10 2Z M19 2v6 M16 5h6"/>'),
-              'contributions': ('Вклад в проекты', '<path d="M4 16L10 6L20 10L16 20L4 16"/><circle cx="4" cy="16" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="20" cy="10" r="2"/><circle cx="16" cy="20" r="2"/>'),
-              'weekly': ('Ритм недели', '<path d="M14 2A10 10 0 1 0 22 16A10 10 0 0 1 14 2Z M19 3v6 M16 6h6"/>'),
+              'activity': ('Commit streak', '<circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="12" ry="3" transform="rotate(-28 12 12)"/>'),
+              'languages': ('Project languages', '<path d="M10 2Q11 11 19 12Q11 13 10 22Q9 13 1 12Q9 11 10 2Z M19 2v6 M16 5h6"/>'),
+              'contributions': ('Open source contributions', '<path d="M4 16L10 6L20 10L16 20L4 16"/><circle cx="4" cy="16" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="20" cy="10" r="2"/><circle cx="16" cy="20" r="2"/>'),
+              'weekly': ('Weekly activity', '<path d="M14 2A10 10 0 1 0 22 16A10 10 0 0 1 14 2Z M19 3v6 M16 6h6"/>'),
           }
 
           for theme, colors in themes.items():
@@ -157,7 +144,7 @@ jobs:
                   svg = svg.replace('font-size: 12px', 'font-size: 14px')
                   if card == 'languages':
                       svg = svg.replace('font-size: 14px', 'font-size: 16px')
-                  width, height = (450, 220) if card == 'activity' else (400, 195)
+                  width, height = 400, 195
                   header = (
                       f'<rect x="3" y="3" width="{width-6}" height="{height-6}" rx="15" fill="{background}"/>'
                       f'<g transform="translate(19 11)" stroke="{accent}" stroke-width="1.7" '
