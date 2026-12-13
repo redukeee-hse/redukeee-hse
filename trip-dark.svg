@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 164" width="800" height="164">
+<rect width="800" height="164" rx="16" fill="#151a21"/>
+<g font-family="Arial, sans-serif" text-anchor="middle">
+<text x="400" y="29" fill="#9da9b5" font-size="13" letter-spacing="2">TRIP SERVICE  /  MAIN</text>
+<text x="100" y="89" font-size="40" font-weight="bold" fill="#efbe75">166</text>
+<text x="100" y="116" font-size="16" fill="#f0f3f6">Тесты на Go</text>
+<text x="100" y="138" font-size="13" fill="#9da9b5">всего</text>
+<path d="M200 52v86" stroke="#9da9b5" opacity="0.28"/>
+<text x="300" y="89" font-size="40" font-weight="bold" fill="#efbe75">25</text>
+<text x="300" y="116" font-size="16" fill="#f0f3f6">Интеграционные</text>
+<text x="300" y="138" font-size="13" fill="#9da9b5">входят в общее число</text>
+<path d="M400 52v86" stroke="#9da9b5" opacity="0.28"/>
+<text x="500" y="89" font-size="40" font-weight="bold" fill="#efbe75">7</text>
+<text x="500" y="116" font-size="16" fill="#f0f3f6">Операции API</text>
+<text x="500" y="138" font-size="13" fill="#9da9b5">OpenAPI</text>
+<path d="M600 52v86" stroke="#9da9b5" opacity="0.28"/>
+<text x="700" y="89" font-size="40" font-weight="bold" fill="#efbe75">6</text>
+<text x="700" y="116" font-size="16" fill="#f0f3f6">Миграции</text>
+<text x="700" y="138" font-size="13" fill="#9da9b5">PostgreSQL</text>
+</g></svg>
