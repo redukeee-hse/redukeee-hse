@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="./black-hole.png" width="100%" alt="Чёрная дыра с золотым аккреционным диском" />
+</p>
+
+<p align="center">
   <img height="40" src="https://skillicons.dev/icons?i=go" alt="Go" title="Go" />
   &nbsp;&nbsp;
   <img height="40" src="https://skillicons.dev/icons?i=postgres" alt="PostgreSQL" title="PostgreSQL" />
@@ -25,12 +29,25 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/redukeee-hse/trip-service">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/trip-dark.svg" />
-      <img width="800" src="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/trip-light.svg" alt="Trip Service — тесты Go, интеграционные тесты, операции API и миграции PostgreSQL в основной ветке" />
-    </picture>
-  </a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/trip-dark.svg" />
+    <img width="400" src="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/trip-light.svg" alt="Trip Service — тесты, операции API и миграции" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/languages-dark.svg" />
+    <img width="400" src="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/languages-light.svg" alt="Языки проектов без QML и веб-стека" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/contributions-dark.svg" />
+    <img width="400" src="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/contributions-light.svg" alt="Вклад в другие проекты" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/weekly-dark.svg" />
+    <img width="400" src="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/cards/weekly-light.svg" alt="Активность по дням недели" />
+  </picture>
 </p>
 
 <div align="center">
