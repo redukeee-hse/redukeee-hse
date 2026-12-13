@@ -1,10 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="450" height="220" viewBox="0 0 450 220"><rect x="3" y="3" width="444" height="214" rx="15" fill="#17132e"/><g transform="translate(19 11)" stroke="#f1b9f1" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="12" ry="3" transform="rotate(-28 12 12)"/></g><text x="52" y="29" style="fill:#f1b9f1;font:600 17px Arial,sans-serif">Дней подряд</text>
-<g font-family="Arial, sans-serif">
-<path d="M215 62v80" stroke="#ddd5f7" opacity=".28"/>
-<text x="20" y="107" font-size="52" font-weight="bold" fill="#f1b9f1">43</text>
-<text x="20" y="137" font-size="19" fill="#faf7ff">С коммитами</text>
-<text x="245" y="107" font-size="52" font-weight="bold" fill="#f1b9f1">43</text>
-<text x="245" y="137" font-size="19" fill="#faf7ff">С активностью</text>
-<text x="20" y="180" font-size="16" fill="#ddd5f7">За 365 дней · обновлено 13.12.2026</text>
-<text x="20" y="203" font-size="15" fill="#ddd5f7">Включая 23 дня, внесённых задним числом</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="219" viewBox="0 0 400 195"><rect x="3" y="3" width="394" height="189" rx="15" fill="#17132e"/><g transform="translate(19 11)" stroke="#f1b9f1" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="12" ry="3" transform="rotate(-28 12 12)"/></g><text x="52" y="29" style="fill:#f1b9f1;font:600 17px Arial,sans-serif">Commit streak</text>
+      <defs>
+        <linearGradient id="orbit" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop stop-color="#f1b9f1"/>
+          <stop offset="1" stop-color="#9974f0"/>
+        </linearGradient>
+      </defs>
+      <circle cx="200" cy="111" r="67" fill="none" stroke="url(#orbit)" stroke-width="6"/>
+      <circle cx="247.38" cy="63.62" r="5" fill="#f1b9f1"/>
+      <g text-anchor="middle" font-family="Arial, sans-serif">
+        <text x="200" y="118" font-size="49" font-weight="bold" fill="#faf7ff">43</text>
+        <text x="200" y="143" font-size="17" fill="#f1b9f1">days</text>
+      </g>
+    </svg>
