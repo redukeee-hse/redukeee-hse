@@ -1,6 +1,9 @@
-<p align="center">
-  <a href="https://svs.gsfc.nasa.gov/13326/"><img src="./black-hole.gif" width="100%" alt="Black hole and accretion disk" title="NASA’s Goddard Space Flight Center / Jeremy Schnittman · color adaptation" /></a>
-</p>
+<div align="center">
+  <img src="./orbit.gif" width="300" alt="A floating astronaut holding a ringed planet, with a black hole reflected in the visor" />
+  <h3>Hi, I’m Denis Artemev</h3>
+  <p>I build backend services in Go. I’m looking for an internship or a junior Go developer role.</p>
+  <a href="https://t.me/redukeee"><img src="https://img.shields.io/badge/Telegram-@redukeee-EFB9F0?style=flat-square&logo=telegram&logoColor=EFB9F0&labelColor=21143C" height="30" alt="Telegram @redukeee" /></a>
+</div>
 
 <p align="center">
   <img height="40" src="https://skillicons.dev/icons?i=go" alt="Go" title="Go" />
@@ -52,8 +55,6 @@
 
 <div align="center">
   <h2>What I’m working on</h2>
-  <p><strong>Denis Artemev · Go Backend Developer</strong><br />Looking for an internship or a junior Go backend role.</p>
-  <a href="https://t.me/redukeee"><img src="https://img.shields.io/badge/Telegram-@redukeee-EFB9F0?style=flat-square&logo=telegram&logoColor=EFB9F0&labelColor=21143C" height="30" alt="Telegram @redukeee" /></a>
 </div>
 
 <table>
