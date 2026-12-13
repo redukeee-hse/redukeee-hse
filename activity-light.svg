@@ -1,11 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="450" height="220" viewBox="0 0 450 220">
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="220" viewBox="0 0 450 220"><rect x="3" y="3" width="444" height="214" rx="15" fill="#f7f3ff"/><g transform="translate(19 11)" stroke="#772474" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="12" ry="3" transform="rotate(-28 12 12)"/></g><text x="52" y="29" style="fill:#772474;font:600 17px Arial,sans-serif">Дней подряд</text>
 <g font-family="Arial, sans-serif">
-<text x="20" y="27" font-size="13" fill="#814127" letter-spacing="1">ДНЕЙ ПОДРЯД</text>
-<path d="M215 61v91" stroke="#814127" opacity=".28"/>
-<text x="20" y="115" font-size="54" font-weight="bold" fill="#ae3208">43</text>
-<text x="20" y="148" font-size="17" fill="#331b14">С коммитами</text>
-<text x="245" y="115" font-size="54" font-weight="bold" fill="#ae3208">43</text>
-<text x="245" y="148" font-size="17" fill="#331b14">С активностью</text>
-<text x="20" y="194" font-size="13" fill="#814127">За 365 дней · обновлено 13.12.2026</text>
-<text x="20" y="214" font-size="12" fill="#814127">Включая 23 дня, добавленных задним числом</text>
+<path d="M215 62v80" stroke="#4f3669" opacity=".28"/>
+<text x="20" y="107" font-size="52" font-weight="bold" fill="#772474">43</text>
+<text x="20" y="137" font-size="19" fill="#1c1236">С коммитами</text>
+<text x="245" y="107" font-size="52" font-weight="bold" fill="#772474">43</text>
+<text x="245" y="137" font-size="19" fill="#1c1236">С активностью</text>
+<text x="20" y="180" font-size="16" fill="#4f3669">За 365 дней · обновлено 13.12.2026</text>
+<text x="20" y="203" font-size="15" fill="#4f3669">Включая 23 дня, внесённых задним числом</text>
 </g></svg>
