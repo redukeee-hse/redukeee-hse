@@ -1,20 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 164" width="800" height="164">
-<rect width="800" height="164" rx="16" fill="#f6f7f9"/>
-<g font-family="Arial, sans-serif" text-anchor="middle">
-<text x="400" y="29" fill="#586574" font-size="13" letter-spacing="2">TRIP SERVICE  /  MAIN</text>
-<text x="100" y="89" font-size="40" font-weight="bold" fill="#92540b">166</text>
-<text x="100" y="116" font-size="16" fill="#1f2937">Тесты на Go</text>
-<text x="100" y="138" font-size="13" fill="#586574">всего</text>
-<path d="M200 52v86" stroke="#586574" opacity="0.28"/>
-<text x="300" y="89" font-size="40" font-weight="bold" fill="#92540b">25</text>
-<text x="300" y="116" font-size="16" fill="#1f2937">Интеграционные</text>
-<text x="300" y="138" font-size="13" fill="#586574">входят в общее число</text>
-<path d="M400 52v86" stroke="#586574" opacity="0.28"/>
-<text x="500" y="89" font-size="40" font-weight="bold" fill="#92540b">7</text>
-<text x="500" y="116" font-size="16" fill="#1f2937">Операции API</text>
-<text x="500" y="138" font-size="13" fill="#586574">OpenAPI</text>
-<path d="M600 52v86" stroke="#586574" opacity="0.28"/>
-<text x="700" y="89" font-size="40" font-weight="bold" fill="#92540b">6</text>
-<text x="700" y="116" font-size="16" fill="#1f2937">Миграции</text>
-<text x="700" y="138" font-size="13" fill="#586574">PostgreSQL</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="220" viewBox="0 0 450 220">
+<g font-family="Arial, sans-serif">
+<text x="20" y="27" font-size="13" fill="#586574" letter-spacing="1">TRIP SERVICE  /  MAIN</text>
+<text x="20" y="81" font-size="34" font-weight="bold" fill="#92540b">166</text>
+<text x="20" y="105" font-size="15" fill="#1f2937">Тесты на Go</text>
+<text x="231" y="81" font-size="34" font-weight="bold" fill="#92540b">25</text>
+<text x="231" y="105" font-size="15" fill="#1f2937">Из них интеграционных</text>
+<text x="20" y="164" font-size="34" font-weight="bold" fill="#92540b">7</text>
+<text x="20" y="188" font-size="15" fill="#1f2937">Операции API</text>
+<text x="231" y="164" font-size="34" font-weight="bold" fill="#92540b">6</text>
+<text x="231" y="188" font-size="15" fill="#1f2937">Миграции PostgreSQL</text>
 </g></svg>
