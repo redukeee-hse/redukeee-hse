@@ -53,7 +53,7 @@
 <div align="center">
   <h2>Над чем я работаю</h2>
   <p><strong>Денис Артемьев · Go Backend Developer</strong><br />Ищу стажировку или позицию junior-разработчика</p>
-  <a href="https://t.me/redukeee"><img src="https://img.shields.io/badge/Telegram-@redukeee-E2B26A?style=flat-square&logo=telegram&logoColor=E2B26A&labelColor=181818" height="24" alt="Telegram @redukeee" /></a>
+  <a href="https://t.me/redukeee"><img src="https://img.shields.io/badge/Telegram-@redukeee-FF821C?style=flat-square&logo=telegram&logoColor=FF821C&labelColor=210C06" height="24" alt="Telegram @redukeee" /></a>
 </div>
 
 <table>

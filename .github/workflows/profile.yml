@@ -76,8 +76,8 @@ jobs:
           output = Path('stats')
           output.mkdir()
           for theme, fg, accent, muted in [
-              ('dark', '#f0f3f6', '#efbe75', '#9da9b5'),
-              ('light', '#1f2937', '#92540b', '#586574'),
+              ('dark', '#fff2e8', '#ff821c', '#d7aa91'),
+              ('light', '#331b14', '#ae3208', '#814127'),
           ]:
               svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="450" height="220" viewBox="0 0 450 220">',
                      '<g font-family="Arial, sans-serif">',
@@ -113,6 +113,37 @@ jobs:
         with:
           token: ${{ github.token }}
           output: stats
+      - name: Match the charts to the accretion disk
+        shell: python
+        run: |
+          import re
+          from pathlib import Path
+
+          # Source colors come from the pinned classic/amber renderer.
+          themes = {
+              'dark': {
+                  '#f0f6fc': '#fff2e8', '#7d8590': '#d7aa91',
+                  '#9198a1': '#cbb4a8', '#3d444d': '#694235',
+                  '#8f5200': '#ae3216', '#d98a00': '#ef590e', '#ffab1a': '#ff9b37',
+              },
+              'light': {
+                  '#1f2328': '#331b14', '#818b98': '#814127',
+                  '#59636e': '#705247', '#d1d9e0': '#deb5a2',
+                  '#f0a020': '#ed8b46', '#c26a00': '#d4490b', '#9a4d00': '#922406',
+              },
+          }
+          for theme, colors in themes.items():
+              for card in ('languages', 'contributions', 'weekly'):
+                  path = Path(f'stats/{card}-{theme}.svg')
+                  svg = path.read_text()
+                  palette = colors.copy()
+                  if card == 'languages':
+                      # Keep each segment and its legend marker paired as languages change.
+                      fills = re.findall(r'fill="(#[0-9a-fA-F]{6})"', svg)
+                      shades = ['#ff821c', '#d53d0c', '#ffc166', '#a42a23', '#ffe1b0', '#ce7360']
+                      palette.update(zip(dict.fromkeys(fills), shades))
+                  svg = re.sub(r'#[0-9a-fA-F]{6}\b', lambda m: palette.get(m[0], m[0]), svg)
+                  path.write_text(svg)
       - uses: actions/upload-artifact@v4
         with:
           name: profile-cards
