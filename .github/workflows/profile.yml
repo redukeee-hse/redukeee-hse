@@ -18,40 +18,60 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-        with:
-          repository: redukeee-hse/trip-service
-          ref: main
-          path: trip
-          persist-credentials: false
-      - name: Count tests, API operations and migrations in Trip Service
+      - name: Calculate commit and contribution streaks
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: python
         run: |
-          import re
+          import json
+          import subprocess
+          from datetime import date, datetime, timedelta, timezone
           from pathlib import Path
 
-          root = Path('trip')
-          test = re.compile(r'^func\s+Test(?![a-z])\w*\s*\(\s*\w+\s+\*testing\.T\s*\)', re.M)
-          total = integration = 0
-          for file in root.rglob('*_test.go'):
-              if 'vendor' in file.parts:
-                  continue
-              count = len(test.findall(file.read_text()))
-              total += count
-              if file.name.endswith('_integration_test.go'):
-                  integration += count
+          def api(*args):
+              return json.loads(subprocess.check_output(['gh', 'api', *args]))
 
-          contract = (root / 'contracts/openapi/trip-service.openapi.yaml').read_text()
-          operations = re.findall(r'^    (get|put|post|delete|patch|head|options|trace):', contract, re.M)
-          migrations = list((root / 'migrations').glob('*.sql'))
-          if not total or not operations or not migrations:
-              raise ValueError('Check the Trip Service paths and file formats')
+          today = datetime.now(timezone.utc).date()
+          start = today - timedelta(days=364)
+          query = """
+          query {
+            user(login: "redukeee-hse") {
+              contributionsCollection {
+                contributionCalendar { weeks { contributionDays { date contributionCount } } }
+              }
+            }
+          }
+          """
+          user = api('graphql', '-f', 'query=' + query)['data']['user']
+          weeks = user['contributionsCollection']['contributionCalendar']['weeks']
+          active = {date.fromisoformat(day['date']) for week in weeks
+                    for day in week['contributionDays'] if day['contributionCount']}
+
+          commits = set()
+          search = f'author:redukeee-hse is:public author-date:{start}..{today}'
+          for page in range(1, 11):
+              result = api('search/commits', '--method', 'GET', '-f', 'q=' + search,
+                           '-f', 'sort=author-date', '-f', 'order=desc',
+                           '-f', 'per_page=100', '-f', f'page={page}')
+              if result['incomplete_results']:
+                  raise RuntimeError('Incomplete GitHub commit search')
+              for item in result['items']:
+                  commits.add(date.fromisoformat(item['commit']['author']['date'][:10]))
+              if page * 100 >= result['total_count']:
+                  break
+          else:
+              raise RuntimeError('Split the date range before exceeding GitHub search limits')
+
+          def streak(days):
+              end = today if today in days else today - timedelta(days=1)
+              cursor = end
+              while cursor >= start and cursor in days:
+                  cursor -= timedelta(days=1)
+              return (end - cursor).days
 
           metrics = [
-              (total, 'Тесты на Go'),
-              (integration, 'Из них интеграционных'),
-              (len(operations), 'Операции API'),
-              (len(migrations), 'Миграции PostgreSQL'),
+              (streak(commits), 'С коммитами'),
+              (streak(active), 'С активностью'),
           ]
           output = Path('stats')
           output.mkdir()
@@ -61,16 +81,17 @@ jobs:
           ]:
               svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="450" height="220" viewBox="0 0 450 220">',
                      '<g font-family="Arial, sans-serif">',
-                     f'<text x="20" y="27" font-size="13" fill="{muted}" letter-spacing="1">TRIP SERVICE  /  MAIN</text>']
+                     f'<text x="20" y="27" font-size="13" fill="{muted}" letter-spacing="1">ДНЕЙ ПОДРЯД</text>',
+                     f'<path d="M215 61v91" stroke="{muted}" opacity=".28"/>']
               for index, (number, title) in enumerate(metrics):
-                  x = 20 + 211 * (index % 2)
-                  y = 81 + 83 * (index // 2)
+                  x = 20 + 225 * index
                   svg.extend([
-                      f'<text x="{x}" y="{y}" font-size="34" font-weight="bold" fill="{accent}">{number}</text>',
-                      f'<text x="{x}" y="{y+24}" font-size="15" fill="{fg}">{title}</text>',
+                      f'<text x="{x}" y="115" font-size="54" font-weight="bold" fill="{accent}">{number}</text>',
+                      f'<text x="{x}" y="148" font-size="17" fill="{fg}">{title}</text>',
                   ])
+              svg.append(f'<text x="20" y="194" font-size="13" fill="{muted}">За 365 дней · обновлено {today:%d.%m.%Y}</text>')
               svg.append('</g></svg>')
-              (output / f'trip-{theme}.svg').write_text('\n'.join(svg))
+              (output / f'activity-{theme}.svg').write_text('\n'.join(svg))
       - name: Configure public profile cards
         run: |
           cat > cool-readme.yml <<'YAML'
@@ -117,7 +138,7 @@ jobs:
           else
             git switch --orphan cards
           fi
-          for card in trip languages contributions weekly; do
+          for card in activity languages contributions weekly; do
             for theme in light dark; do
               file="$card-$theme.svg"
               cp "$RUNNER_TEMP/cards/$file" .
