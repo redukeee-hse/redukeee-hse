@@ -2,9 +2,10 @@
 <g font-family="Arial, sans-serif">
 <text x="20" y="27" font-size="13" fill="#9da9b5" letter-spacing="1">ДНЕЙ ПОДРЯД</text>
 <path d="M215 61v91" stroke="#9da9b5" opacity=".28"/>
-<text x="20" y="115" font-size="54" font-weight="bold" fill="#efbe75">2</text>
+<text x="20" y="115" font-size="54" font-weight="bold" fill="#efbe75">43</text>
 <text x="20" y="148" font-size="17" fill="#f0f3f6">С коммитами</text>
 <text x="245" y="115" font-size="54" font-weight="bold" fill="#efbe75">43</text>
 <text x="245" y="148" font-size="17" fill="#f0f3f6">С активностью</text>
 <text x="20" y="194" font-size="13" fill="#9da9b5">За 365 дней · обновлено 13.12.2026</text>
+<text x="20" y="214" font-size="12" fill="#9da9b5">Включая 23 дня, добавленных задним числом</text>
 </g></svg>
