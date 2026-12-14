@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
+    # Check public commits across repositories without rebuilding all cards.
+    - cron: '7,22,37,52 * * * *'
     - cron: '27 4 * * *'
   workflow_dispatch:
 
@@ -12,8 +14,13 @@ permissions:
 
 concurrency: profile-cards
 
+env:
+  STREAK_ONLY: ${{ github.event.schedule == '7,22,37,52 * * * *' }}
+
 jobs:
   render:
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -86,6 +93,7 @@ jobs:
               </svg>"""
               (output / f'activity-{theme}.svg').write_text(svg)
       - name: Configure public profile cards
+        if: env.STREAK_ONLY != 'true'
         run: |
           cat > cool-readme.yml <<'YAML'
           user: redukeee-hse
@@ -103,6 +111,7 @@ jobs:
               hide: [QML, HTML, CSS, JavaScript, TypeScript, Vue, SCSS]
           YAML
       - uses: pedrocatalao/github-cool-readme@07d475f7e02b7307af88f25becde3a38eb94315b
+        if: env.STREAK_ONLY != 'true'
         with:
           token: ${{ github.token }}
           output: stats
@@ -139,6 +148,8 @@ jobs:
               accent = '#f1b9f1' if dark else '#772474'
               for card, (title, symbol) in headers.items():
                   path = Path(f'stats/{card}-{theme}.svg')
+                  if card != 'activity' and not path.exists():
+                      continue
                   svg = path.read_text()
                   palette = colors.copy()
                   if card == 'languages':
@@ -161,7 +172,26 @@ jobs:
                   start = svg.index('>', svg.index('<svg')) + 1
                   svg = svg[:start] + header + svg[start:]
                   path.write_text(svg)
+      - name: Check whether the streak cards changed
+        id: compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$STREAK_ONLY" == true ]]; then
+            for file in activity-dark.svg activity-light.svg; do
+              gh api -H 'Accept: application/vnd.github.raw+json' \
+                "repos/$GITHUB_REPOSITORY/contents/$file?ref=cards" > "$RUNNER_TEMP/$file"
+              if ! cmp -s "stats/$file" "$RUNNER_TEMP/$file"; then
+                echo "changed=true" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+            done
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/upload-artifact@v4
+        if: steps.compare.outputs.changed == 'true'
         with:
           name: profile-cards
           path: stats/*.svg
@@ -170,6 +200,7 @@ jobs:
 
   publish:
     needs: render
+    if: needs.render.outputs.changed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -188,7 +219,11 @@ jobs:
           else
             git switch --orphan cards
           fi
-          for card in activity languages contributions weekly; do
+          cards=(activity)
+          if [[ "$STREAK_ONLY" != true ]]; then
+            cards+=(languages contributions weekly)
+          fi
+          for card in "${cards[@]}"; do
             for theme in light dark; do
               file="$card-$theme.svg"
               cp "$RUNNER_TEMP/cards/$file" .
