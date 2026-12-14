@@ -3,7 +3,6 @@ name: Profile cards
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/profile.yml']
   schedule:
     - cron: '27 4 * * *'
   workflow_dispatch:
@@ -24,6 +23,7 @@ jobs:
         shell: python
         run: |
           import json
+          import os
           import subprocess
           from datetime import date, datetime, timedelta, timezone
           from pathlib import Path
@@ -34,6 +34,13 @@ jobs:
           today = datetime.now(timezone.utc).date()
           start = today - timedelta(days=364)
           commits = set()
+          # A new push may not be visible in GitHub's search index yet.
+          event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())
+          head = event.get('head_commit')
+          if head:
+              commit = api('repos/redukeee-hse/redukeee-hse/commits/' + head['id'])
+              if (commit.get('author') or {}).get('login') == 'redukeee-hse':
+                  commits.add(date.fromisoformat(commit['commit']['author']['date'][:10]))
           search = f'author:redukeee-hse is:public author-date:{start}..{today}'
           for page in range(1, 11):
               result = api('search/commits', '--method', 'GET', '-f', 'q=' + search,
