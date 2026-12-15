@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    # Check public commits across repositories without rebuilding all cards.
+    # Check commits across repositories without rebuilding all cards.
     - cron: '7,22,37,52 * * * *'
     - cron: '27 4 * * *'
   workflow_dispatch:
@@ -24,9 +24,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Calculate the public commit streak
+      - name: Calculate the commit streak
         env:
           GH_TOKEN: ${{ github.token }}
+          STREAK_TOKEN: ${{ secrets.STREAK_TOKEN }}
         shell: python
         run: |
           import json
@@ -48,19 +49,36 @@ jobs:
               commit = api('repos/redukeee-hse/redukeee-hse/commits/' + head['id'])
               if (commit.get('author') or {}).get('login') == 'redukeee-hse':
                   commits.add(date.fromisoformat(commit['commit']['author']['date'][:10]))
-          search = f'author:redukeee-hse is:public author-date:{start}..{today}'
-          for page in range(1, 11):
-              result = api('search/commits', '--method', 'GET', '-f', 'q=' + search,
-                           '-f', 'sort=author-date', '-f', 'order=desc',
-                           '-f', 'per_page=100', '-f', f'page={page}')
-              if result['incomplete_results']:
-                  raise RuntimeError('Incomplete GitHub commit search')
-              for item in result['items']:
-                  commits.add(date.fromisoformat(item['commit']['author']['date'][:10]))
-              if page * 100 >= result['total_count']:
-                  break
+          # Keep the optional credential local to this step. Only the count is rendered.
+          token = os.environ.pop('STREAK_TOKEN', '')
+          if token:
+              os.environ['GH_TOKEN'] = token
+              if api('user')['login'] != 'redukeee-hse':
+                  raise RuntimeError('STREAK_TOKEN belongs to a different account')
+              print('Searching public and authorized private repositories')
           else:
-              raise RuntimeError('Split the date range before exceeding GitHub search limits')
+              print('Public commits only (STREAK_TOKEN is not configured)')
+
+          def collect(first, last):
+              scope = '' if token else 'is:public '
+              search = f'author:redukeee-hse {scope}author-date:{first}..{last}'
+              for page in range(1, 11):
+                  result = api('search/commits', '--method', 'GET', '-f', 'q=' + search,
+                               '-f', 'sort=author-date', '-f', 'order=desc',
+                               '-f', 'per_page=100', '-f', f'page={page}')
+                  if result['incomplete_results']:
+                      raise RuntimeError('Incomplete GitHub commit search')
+                  if result['total_count'] > 1000 and first < last:
+                      middle = first + (last - first) // 2
+                      collect(first, middle)
+                      collect(middle + timedelta(days=1), last)
+                      return
+                  for item in result['items']:
+                      commits.add(date.fromisoformat(item['commit']['author']['date'][:10]))
+                  if first == last or page * 100 >= result['total_count']:
+                      return
+
+          collect(start, today)
 
           def streak(days):
               end = today if today in days else today - timedelta(days=1)
