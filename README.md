@@ -3,7 +3,7 @@
   <h3>Hi, I’m Denis Artemev</h3>
   <p>I build backend services in Go. I’m looking for an internship or a junior Go developer role.</p>
   <a href="https://t.me/redukeee"><img src="https://img.shields.io/badge/Telegram-@redukeee-EFB9F0?style=flat-square&logo=telegram&logoColor=EFB9F0&labelColor=21143C" width="151" height="20" alt="Telegram @redukeee" /></a>
-  <a href="./Denis_Artemev_Go_Backend_Resume.pdf"><img src="./resume-badge.svg?v=2" width="151" height="20" alt="Resume · PDF (RU)" /></a>
+  <a href="./Denis_Artemev_Go_Backend_Resume.pdf"><img src="./resume-flat.svg" width="151" height="20" alt="Resume · PDF (RU)" /></a>
 </div>
 
 <p align="center">
