@@ -68,6 +68,15 @@
     </td>
   </tr>
   <tr>
+    <td colspan="2" valign="top">
+      <h3><a href="https://github.com/redukeee-hse/control">Control</a></h3>
+      <p>I wanted to see where my time went each day, down to individual sites in Comet. Control tracks foreground apps on Windows and keeps the history on my PC.</p>
+      <p>I defined the idea and tested the app in daily use. AI tools designed the interface and wrote all the code.</p>
+      <p><code>Electron</code> <code>JavaScript</code> <code>Windows API</code> <code>C#</code></p>
+      <a href="https://github.com/redukeee-hse/control#explore-a-day">Screenshots</a> · <a href="https://github.com/redukeee-hse/control#try-it">Try the demo</a>
+    </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <h3><a href="https://github.com/redukeee-hse/gorkycode2025">GorkyCode</a></h3>
       <p>A walking guide to Nizhny Novgorod. A local language model suggests places to visit based on your interests, starting point and available time.</p>
