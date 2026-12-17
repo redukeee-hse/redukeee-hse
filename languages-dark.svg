@@ -22,7 +22,7 @@
 <rect x="0.5" y="0.5" width="399" height="194" rx="6" fill="none" stroke="none"/>
 
 <mask id="bar"><rect class="grow" x="20" y="48" width="360" height="10" rx="5" fill="#fff"/></mask>
-<g mask="url(#bar)"><rect x="20.00" y="48" width="121.87" height="10" fill="#bc91fa"/><rect x="143.87" y="48" width="98.64" height="10" fill="#e370b6"/><rect x="244.51" y="48" width="78.54" height="10" fill="#8fa7ff"/><rect x="325.05" y="48" width="49.25" height="10" fill="#f3c1f1"/><rect x="376.30" y="48" width="1.06" height="10" fill="#835bc6"/><rect x="379.36" y="48" width="0.37" height="10" fill="#c5c7f7"/></g>
+<g mask="url(#bar)"><rect x="20.00" y="48" width="121.79" height="10" fill="#bc91fa"/><rect x="143.79" y="48" width="98.57" height="10" fill="#e370b6"/><rect x="244.36" y="48" width="78.48" height="10" fill="#8fa7ff"/><rect x="324.85" y="48" width="49.22" height="10" fill="#f3c1f1"/><rect x="376.06" y="48" width="1.06" height="10" fill="#835bc6"/><rect x="379.13" y="48" width="0.37" height="10" fill="#c5c7f7"/></g>
 <g transform="translate(20 84)"><g class="fade" style="animation-delay: 200ms"><circle cx="5" cy="6" r="5" fill="#bc91fa"/><text x="16" y="11" class="label">Nix <tspan class="secondary">34.8%</tspan></text></g></g>
 <g transform="translate(200 84)"><g class="fade" style="animation-delay: 270ms"><circle cx="5" cy="6" r="5" fill="#e370b6"/><text x="16" y="11" class="label">Shell <tspan class="secondary">28.2%</tspan></text></g></g>
 <g transform="translate(20 116)"><g class="fade" style="animation-delay: 340ms"><circle cx="5" cy="6" r="5" fill="#8fa7ff"/><text x="16" y="11" class="label">Python <tspan class="secondary">22.4%</tspan></text></g></g>
