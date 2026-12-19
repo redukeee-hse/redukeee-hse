@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="450" height="219" viewBox="0 0 400 195" fill="none" role="img" aria-labelledby="title desc"><rect x="3" y="3" width="394" height="189" rx="15" fill="#f7f3ff"/><g transform="translate(19 11)" stroke="#772474" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10 2Q11 11 19 12Q11 13 10 22Q9 13 1 12Q9 11 10 2Z M19 2v6 M16 5h6"/></g><text x="52" y="29" style="fill:#772474;font:600 17px Arial,sans-serif">Project languages</text>
 <title id="title">Most used languages</title>
-<desc id="desc">Nix 35.1%, Shell 28.2%, Python 22.3%, Go 13.7%, XSLT 0.3%, C# 0.1%</desc>
+<desc id="desc">Nix 35.3%, Shell 28.3%, Python 22.3%, Go 13.6%, XSLT 0.3%, C# 0.1%</desc>
 <style>
   text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; fill: #1c1236; }
   .label { font-size: 16px; }
@@ -22,11 +22,11 @@
 <rect x="0.5" y="0.5" width="399" height="194" rx="6" fill="none" stroke="none"/>
 
 <mask id="bar"><rect class="grow" x="20" y="48" width="360" height="10" rx="5" fill="#fff"/></mask>
-<g mask="url(#bar)"><rect x="20.00" y="48" width="122.84" height="10" fill="#bc91fa"/><rect x="144.84" y="48" width="98.87" height="10" fill="#e370b6"/><rect x="245.71" y="48" width="78.07" height="10" fill="#8fa7ff"/><rect x="325.79" y="48" width="48.09" height="10" fill="#f3c1f1"/><rect x="375.88" y="48" width="1.04" height="10" fill="#835bc6"/><rect x="378.91" y="48" width="0.39" height="10" fill="#c5c7f7"/></g>
-<g transform="translate(20 84)"><g class="fade" style="animation-delay: 200ms"><circle cx="5" cy="6" r="5" fill="#bc91fa"/><text x="16" y="11" class="label">Nix <tspan class="secondary">35.1%</tspan></text></g></g>
-<g transform="translate(200 84)"><g class="fade" style="animation-delay: 270ms"><circle cx="5" cy="6" r="5" fill="#e370b6"/><text x="16" y="11" class="label">Shell <tspan class="secondary">28.2%</tspan></text></g></g>
+<g mask="url(#bar)"><rect x="20.00" y="48" width="123.41" height="10" fill="#bc91fa"/><rect x="145.41" y="48" width="99.04" height="10" fill="#e370b6"/><rect x="246.45" y="48" width="77.90" height="10" fill="#8fa7ff"/><rect x="326.34" y="48" width="47.55" height="10" fill="#f3c1f1"/><rect x="375.90" y="48" width="1.03" height="10" fill="#835bc6"/><rect x="378.93" y="48" width="0.39" height="10" fill="#c5c7f7"/></g>
+<g transform="translate(20 84)"><g class="fade" style="animation-delay: 200ms"><circle cx="5" cy="6" r="5" fill="#bc91fa"/><text x="16" y="11" class="label">Nix <tspan class="secondary">35.3%</tspan></text></g></g>
+<g transform="translate(200 84)"><g class="fade" style="animation-delay: 270ms"><circle cx="5" cy="6" r="5" fill="#e370b6"/><text x="16" y="11" class="label">Shell <tspan class="secondary">28.3%</tspan></text></g></g>
 <g transform="translate(20 116)"><g class="fade" style="animation-delay: 340ms"><circle cx="5" cy="6" r="5" fill="#8fa7ff"/><text x="16" y="11" class="label">Python <tspan class="secondary">22.3%</tspan></text></g></g>
-<g transform="translate(200 116)"><g class="fade" style="animation-delay: 410ms"><circle cx="5" cy="6" r="5" fill="#f3c1f1"/><text x="16" y="11" class="label">Go <tspan class="secondary">13.7%</tspan></text></g></g>
+<g transform="translate(200 116)"><g class="fade" style="animation-delay: 410ms"><circle cx="5" cy="6" r="5" fill="#f3c1f1"/><text x="16" y="11" class="label">Go <tspan class="secondary">13.6%</tspan></text></g></g>
 <g transform="translate(20 148)"><g class="fade" style="animation-delay: 480ms"><circle cx="5" cy="6" r="5" fill="#835bc6"/><text x="16" y="11" class="label">XSLT <tspan class="secondary">0.3%</tspan></text></g></g>
 <g transform="translate(200 148)"><g class="fade" style="animation-delay: 550ms"><circle cx="5" cy="6" r="5" fill="#c5c7f7"/><text x="16" y="11" class="label">C# <tspan class="secondary">0.1%</tspan></text></g></g>
 </svg>
