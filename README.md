@@ -23,7 +23,7 @@
 <p align="center">
   <img height="40" src="https://skillicons.dev/icons?i=linux" alt="Linux" title="Linux" />
   &nbsp;&nbsp;
-  <img height="40" src="https://skillicons.dev/icons?i=nix" alt="Nix" title="Nix" />
+  <img height="40" src="https://skillicons.dev/icons?i=arch" alt="Arch Linux" title="Arch Linux" />
   &nbsp;&nbsp;
   <img height="40" src="https://skillicons.dev/icons?i=bash" alt="Bash" title="Bash" />
   &nbsp;&nbsp;
@@ -83,9 +83,9 @@
       <code>Python</code> <code>Qwen</code>
     </td>
     <td width="50%" valign="top">
-      <h3><a href="https://github.com/redukeee-hse/nixos-config">NixOS + Hyprland</a></h3>
-      <p>My NixOS desktop setup, including installation scripts, Hyprland settings and a theme that picks its colors from the wallpaper.</p>
-      <code>Nix</code> <code>Home Manager</code>
+      <h3><a href="https://github.com/redukeee-hse/arch-config">Arch Linux + Hyprland</a></h3>
+      <p>My Arch Linux desktop setup, migrated from <a href="https://github.com/redukeee-hse/nixos-config">NixOS</a>: Hyprland in Lua, Quickshell hub, dynamic wallpaper colors and install/update scripts.</p>
+      <code>Arch Linux</code> <code>Hyprland</code> <code>Lua</code> <code>Bash</code>
     </td>
   </tr>
 </table>
