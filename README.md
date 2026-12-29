@@ -40,14 +40,14 @@
   <tr>
     <td colspan="2" valign="top">
       <h3><a href="https://github.com/redukeee-hse/trip-service">Trip Service</a> — Go Backend</h3>
-      <p>HTTP API for managing trips and tracking driver coordinates with automated polling of silent drivers.</p>
+      <p>HTTP &amp; gRPC service for managing trips, tracking driver coordinates and processing events via Kafka.</p>
       <ul>
         <li><strong>Consistency &amp; concurrency:</strong> idempotent creation via <code>Idempotency-Key</code>, partial unique index for active driver trips, and transactional <code>SELECT ... FOR UPDATE</code> completion.</li>
-        <li><strong>Background pipeline:</strong> ticker scanner → bounded deduplicated queue → fixed worker pool with graceful shutdown, verified under <code>-race</code> and <code>goleak</code>.</li>
-        <li><strong>Architecture &amp; observability:</strong> layered layout enforced by <code>depguard</code>, OpenAPI codegen, PostgreSQL integration tests via <code>testcontainers-go</code>, structured <code>slog</code> + OpenTelemetry traces and metrics.</li>
+        <li><strong>Background pipeline &amp; messaging:</strong> ticker scanner → bounded deduplicated queue → fixed worker pool with graceful shutdown (<code>-race</code>, <code>goleak</code>), gRPC Push Service client, and Kafka Producer/Consumer with DLQ.</li>
+        <li><strong>Architecture &amp; observability:</strong> layered layout enforced by <code>depguard</code>, OpenAPI &amp; Protobuf codegen, PostgreSQL integration tests via <code>testcontainers-go</code>, structured <code>slog</code> + OpenTelemetry traces and metrics.</li>
       </ul>
-      <p><code>Go</code> <code>Chi</code> <code>PostgreSQL</code> <code>OpenAPI</code> <code>OpenTelemetry</code> <code>Testcontainers</code></p>
-      <a href="https://github.com/redukeee-hse/trip-service#%D1%80%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D1%8F">Architecture &amp; decisions</a> · <a href="https://github.com/redukeee-hse/trip-service/pull/4">gRPC and Kafka in PR #4</a>
+      <p><code>Go</code> <code>gRPC</code> <code>Kafka</code> <code>Chi</code> <code>PostgreSQL</code> <code>OpenAPI</code> <code>OpenTelemetry</code> <code>Testcontainers</code></p>
+      <a href="https://github.com/redukeee-hse/trip-service#%D1%80%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D1%8F">Architecture &amp; decisions</a> · <a href="https://github.com/redukeee-hse/trip-service/pull/4">gRPC &amp; Kafka (PR #4)</a>
     </td>
   </tr>
   <tr>
