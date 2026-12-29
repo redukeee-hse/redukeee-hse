@@ -1,7 +1,7 @@
 <div align="center">
   <img src="./orbit.gif" width="260" alt="A floating astronaut holding a ringed planet, with a black hole reflected in the visor" />
   <h3>Hi, I’m Denis Artemev</h3>
-  <p>Go backend developer focused on reliable APIs, PostgreSQL and concurrency.<br />Looking for an internship or a junior Go developer role.</p>
+  <p>Go backend developer focused on reliable APIs, PostgreSQL and concurrency.<br />Open to Go backend developer roles.</p>
   <a href="https://t.me/redukeee"><img src="https://img.shields.io/badge/Telegram-@redukeee-EFB9F0?style=flat-square&logo=telegram&logoColor=EFB9F0&labelColor=21143C" width="151" height="20" alt="Telegram @redukeee" /></a>
   <a href="./Denis_Artemev_Go_Backend_Resume.pdf"><img src="./resume-flat.svg" width="151" height="20" alt="Resume · PDF (RU)" /></a>
 </div>
