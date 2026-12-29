@@ -1,6 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="151" height="20" viewBox="0 0 151 20">
-  <rect width="151" height="20" fill="#21143c"/>
-  <path fill="#c6b5ff" d="M78 0h73v20H78z"/>
+  <clipPath id="r">
+    <rect width="151" height="20" rx="4" fill="#fff"/>
+  </clipPath>
+  <g clip-path="url(#r)">
+    <rect width="151" height="20" fill="#21143c"/>
+    <path fill="#c6b5ff" d="M78 0h73v20H78z"/>
+  </g>
   <path d="M8 3.5h6l4 4v9H8z M14 3.5v4h4 M10.5 10.5h5 M10.5 13.5h4" fill="none" stroke="#c6b5ff" stroke-width="1.2" stroke-linejoin="round"/>
   <g font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle">
     <text x="49" y="14" fill="#fff">Resume</text>
